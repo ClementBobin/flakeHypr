@@ -1,14 +1,23 @@
-{
-  config,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   imports = [
     ../../common
+    ../../desktops/hydenix/shellHydenix.nix
   ];
 
   config = {
+    desktops.hydenix = {
+      enable = true;
+      hostname = "oak";
+      random = "all";
+    };
+
+    home.packages = with pkgs; [
+      flatpak
+      cloudflared
+    ];
+
     modules.hm = {
       nh.flakePath = "~/Documents/dev/multi-stack-project/nixos/flakeHypr";
       shell = {

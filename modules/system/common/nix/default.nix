@@ -17,7 +17,13 @@ in
     };
   };
 
+  imports = [
+    ./garbage.nix
+    ./polkit.nix
+  ];
+
   config = {
+    nix.settings.experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
     services.flatpak.enable = true;
     environment.systemPackages = [
       (lib.mkIf cfg.rebootTo (pkgs.writeScriptBin "reboot-to" ''

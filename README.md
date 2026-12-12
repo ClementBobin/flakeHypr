@@ -52,21 +52,40 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 
 ## 📁 Contents / Structure
 
-Here’s a breakdown of what the repository contains:
+```
+├── flake.nix               # Inputs and the flake-parts imports
+├── hosts/<host>/           # Machine settings: boot, hardware, stateVersion
+├── modules/
+│   ├── meta.nix            # Host inventory (user, Home Manager source, deploy address)
+│   ├── parts.nix           # Builds nixosConfigurations and packages from the inventory
+│   ├── devshell.nix        # nix develop
+│   ├── formatter.nix       # nix fmt
+│   ├── deploy.nix          # deploy-rs nodes
+│   ├── system/common/      # Shared NixOS modules, grouped by feature
+│   ├── system/hosts/<host>/# Which system features a host enables
+│   ├── hm/common/          # Shared Home Manager modules
+│   ├── hm/desktops/        # hydenix and caelestia desktop layers
+│   ├── hm/hosts/<host>/    # Which user features a host enables
+│   └── wrapper/            # Custom packages and the ops-deploy script
+└── secrets/                # sops examples; encrypt before committing
+```
 
+### Adding a host
+
+1. Add it to `modules/meta.nix`.
+2. Create `hosts/<host>/`, `modules/system/hosts/<host>/` and `modules/hm/hosts/<host>/`.
+3. If it uses the hydenix desktop, add its name to `validHostnames` in `shellHydenix.nix`.
+
+### Commands
+
+```bash
+nix develop                    # deploy-rs, sops, age, nh, nixfmt, ops-deploy
+ops-deploy build <host>        # build without switching
+ops-deploy push <host>         # needs deploy.hostname in meta.nix
 ```
-├── .github/                # GitHub-specific configs (CI, templates, etc.)
-├── hosts/                  # Host-specific configurations
-├── modules/                # Reusable modules (services, UI, etc.)
-├── flake.nix               # Main entry point / flake configuration
-├── flake.lock              # Locked versions of all dependencies
-├── info.txt                # Auxiliary information (purpose/details)
-├── CHANGELOG.md            # Release notes & version history
-├── TODO.md                 # Planned changes / to-dos
-├── .gitignore              # Files/folders ignored by git
-├── releaserc.json          # Release tooling configuration
-└── LICENSE                 # Project license
-```
+
+`hydenix` points at a local checkout. On a machine without it, add
+`--override-input hydenix github:ClementBobin/hydenix/v1.19.0`.
 
 ---
 

@@ -103,7 +103,7 @@ in
       hyde.enable = cfg.enable;
       hyprland = {
         enable = cfg.enable;
-        extraConfig = configHydenix.hyprlandConfig;
+        extraConfig = configShell.hyprlandConfig;
       };
       management-utility.clients = ["nwg-displays"];
       lockscreen.enable = cfg.enable;
@@ -131,7 +131,7 @@ in
     home = {
       file = {
         ".local/bin/nvidia-run" = {
-          source = ./nvidia-run.sh;
+          source = ../nvidia-run.sh;
           executable = true;
         };
       };

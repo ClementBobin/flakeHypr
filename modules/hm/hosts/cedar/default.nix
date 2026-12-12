@@ -14,6 +14,7 @@
       disk-usage.tools = [ "gdu" ];
     };
     dev = {
+      environments.ides = [ "vs-code" ];
       environments.containers = {
         engine = [ "podman" ];
         enableSocket = true;
@@ -22,6 +23,7 @@
         overrideAliases = true;
       };
       languages = {
+        php.enable = true;
         dotnet = {
           enable = true;
           extraPackages = [ "dotnet-ef" ];

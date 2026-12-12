@@ -2,8 +2,14 @@
 {
   imports = [
     ../../common
-    #../../../wrapper/safing/module.nix
   ];
+
+  users.users.${vars.user}.extraGroups = [ "video" "lp" "scanner" ];
+
+  hydenix = {
+    boot.enable = false;
+    sddm.enable = false;
+  };
 
   modules.system = {
     nix = {
@@ -18,11 +24,6 @@
       gamemode.enable = true;
     };
     networks.vpn = ["tailscale"];
-    server.storage.syncthing = {
-      enable = true;
-      dirSync = "/home/${vars.user}";
-      subDir = "Documents";
-    };
     server.print = {
       enable = true;
       browsed.enable = true;

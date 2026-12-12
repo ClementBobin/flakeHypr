@@ -17,7 +17,7 @@ let
     # Special case for Python 3.12 when using hydenix.hm
     # hydenix.hm already provides the Python 3.12 interpreter,
     # so only pipx and pip (plus extras) are needed here.
-    if version == "312" && config.hydenix.hm.enable then
+    if version == "312" && (config.hydenix.hm.enable or false) then
       [ pythonPkgs.pip ] ++ extraPkgsMapped
     else
       [ pythonPkg pythonPkgs.pip ] ++ extraPkgsMapped;

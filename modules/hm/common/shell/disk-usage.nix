@@ -12,7 +12,6 @@ let
     dust = dust;
     parallel-disk-usage = parallel-disk-usage;
     squirreldisk = squirreldisk;
-    nexis = (import ../../../wrapper/nexis.nix { pkgs = pkgs; inherit lib; });
   };
 
   # Get packages for enabled tools

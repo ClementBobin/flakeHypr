@@ -1,0 +1,74 @@
+# Turns the inventory in meta.nix into nixosConfigurations and packages.
+{ inputs, self, lib, config, ... }:
+let
+  inherit (config.meta) hosts;
+
+  nixpkgsConfig = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "electron-41.9.1"
+      "electron-41.10.6"
+      "electron-41.10.7"
+    ];
+  };
+
+  mkHost =
+    name: host:
+    let
+      system = "x86_64-linux";
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config = nixpkgsConfig // {
+          inherit (host) allowBroken;
+        };
+        overlays = [ inputs.hydenix.overlays.default ];
+      };
+      pkgs-unstable = import inputs.nixpkgs-unstable {
+        inherit system;
+        config = nixpkgsConfig;
+      };
+      home-manager =
+        if host.homeManager == "upstream" then inputs.home-manager else inputs.hydenix.inputs.home-manager;
+    in
+    inputs.nixpkgs.lib.nixosSystem {
+      specialArgs = {
+        inherit inputs system pkgs-unstable;
+        vars = {
+          inherit (host) user;
+          hostname = name;
+        };
+      };
+      modules = [
+        { nixpkgs.pkgs = pkgs; }
+        home-manager.nixosModules.home-manager
+        inputs.hydenix.nixosModules.default
+        ../hosts/${name}
+      ];
+    };
+in
+{
+  systems = [ "x86_64-linux" ];
+
+  flake.nixosConfigurations = lib.mapAttrs mkHost hosts // {
+    default = self.nixosConfigurations.oak;
+  };
+
+  perSystem =
+    { system, pkgs, ... }:
+    {
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config = nixpkgsConfig;
+      };
+
+      packages =
+        lib.mapAttrs (name: _: self.nixosConfigurations.${name}.config.system.build.toplevel) hosts
+        // {
+          fluxer = pkgs.callPackage ./wrapper/fluxer.nix { };
+          maestro-studio = pkgs.callPackage ./wrapper/maestro-studio.nix { };
+          ops-deploy = pkgs.callPackage ./wrapper/ops-deploy.nix { };
+          scalar = (pkgs.callPackage ./wrapper/scalar.nix { config = { }; }).scalarApp;
+          velo = pkgs.callPackage ./wrapper/velo.nix { };
+        };
+    };
+}

@@ -1,7 +1,4 @@
-{
-  config,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -9,6 +6,9 @@
   ];
 
   config = {
+    home.packages = [ pkgs.kitty ];
+    programs.firefox.enable = true;
+
     modules.hm = {
       #nh.flakePath = "~/Documents/dev/multi-stack-project/nixos/flakeHypr";
       shell = {
@@ -24,7 +24,7 @@
         player.clients = ["mpv"];
         remote-desktop.clients = ["rustdesk"];
       };
-      browser.clients = ["firefox"];
+      
       documentation = {
         editors = ["onlyoffice"];
         obsidian.enable = true;

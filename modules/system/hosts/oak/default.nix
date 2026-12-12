@@ -4,7 +4,16 @@
     ../../common
   ];
 
+  users.users.${vars.user}.extraGroups = [ "video" "lp" "scanner" "adbusers" ];
+
+  services.teamviewer.enable = true;
+  home-manager.backupFileExtension = "bak";
+
   modules.system = {
+    security.firewall = {
+      enable = true;
+      allowedTCPPorts = [ 8080 4433 3000 3003 ];
+    };
     nix = {
       polkit.enable = true;
     };

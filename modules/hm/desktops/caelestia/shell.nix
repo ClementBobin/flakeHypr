@@ -15,7 +15,7 @@ let
 in
 {
   imports = [
-    ../common
+    ../../common
   ];
 
   config = mkIf cfg.enable {
@@ -25,7 +25,7 @@ in
           text = configShell.hyprlandConfig;
         };
         ".local/bin/nvidia-run" = {
-          source = ./nvidia-run.sh;
+          source = ../nvidia-run.sh;
           executable = true;
         };
       };
