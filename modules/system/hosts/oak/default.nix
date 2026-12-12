@@ -10,11 +10,16 @@
     };
     games = {
       clients = ["steam"];
+      losslessScaling = true;
       steamtinkerlauncher = true;
       #gamemode.enable = true;
     };
-    virtualisation.wine.enable = true;
-    networks.vpn = ["tailscale" "openfortivpn"];
+    virtualisation = {
+      enable = true;
+      engines = ["docker"];
+      wine.enable = true;
+    };
+    networks.vpn = ["tailscale" "openfortivpn" "openvpn"];
     # virtualisation.enable = true;
     # server.storage.syncthing = {
     #   enable = true;
@@ -28,7 +33,10 @@
       gui.enable = true;
     };
     security.passwordManager.backend = ["bitwarden"];
-    dev.languages.android.enable = true;
+    dev = {
+      languages.android.enable = true;
+      environments.enable = true;
+    };
     hardware.powersave = {
       enable = true;
       architecture = "amd";

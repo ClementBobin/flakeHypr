@@ -2,7 +2,7 @@
 
 {
   imports = [
-    #./caelestia.nix
+    ./maestro-studio.nix
     ./fluxer.nix
     ./scalar.nix
     ./velo.nix

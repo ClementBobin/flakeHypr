@@ -33,6 +33,19 @@ in {
       '';
     };
 
+    losslessScaling = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Enable lossless scaling for games.
+        
+        When enabled, games will be rendered at their native resolution and then
+        scaled to fit the display without introducing additional artifacts.
+        
+        This is particularly useful for retro games or games with fixed resolutions.
+      '';
+    };
+
     steam.compatToolsPath = lib.mkOption {
       type = lib.types.str;
       default = "~/.local/share/Steam/compatibilitytools.d";
@@ -178,22 +191,29 @@ in {
 
   config = lib.mkMerge [
     {
-      environment.systemPackages = lib.unique clientPackages ++ (if cfg.steamtinkerlauncher then [ pkgs.steamtinkerlaunch ] else []);
+      environment.systemPackages = lib.unique (
+        clientPackages
+        ++ (lib.optional cfg.steamtinkerlauncher pkgs.steamtinkerlaunch)
+        ++ (lib.optionals cfg.losslessScaling [ pkgs.lsfg-vk pkgs.lsfg-vk-ui ])
+      );
       environment.sessionVariables = lib.mkIf (lib.elem "steam" cfg.clients) {
         STEAM_EXTRA_COMPAT_TOOLS_PATHS = cfg.steam.compatToolsPath;
       };
+    }
+
+    (lib.mkIf cfg.steamtinkerlauncher {
       environment.shellAliases = {
-        stl = lib.optionalString cfg.steamtinkerlauncher "steam-tinker-launcher";
-        recursion = lib.optionalString cfg.steamtinkerlauncher ''
-          if [ -d "~/games/SteamLibrary/steamapps/compatdata/218230/pfx" ]; then
-            cd ~/games/SteamLibrary/steamapps/compatdata/218230/pfx
+        stl = "steamtinkerlaunch";
+        recursion = ''
+          if [ -d "$HOME/games/SteamLibrary/steamapps/compatdata/218230/pfx" ]; then
+            cd "$HOME/games/SteamLibrary/steamapps/compatdata/218230/pfx"
             WINEPREFIX=$PWD wine explorer /desktop=Recursion,1920x1080 "drive_c/Program Files (x86)/Recursion/RecursionTracker/RTST.exe"
           else
             echo "Recursion directory not found"
           fi
         '';
       };
-    }
+    })
 
     (lib.mkIf cfg.gamemode.enable {
       programs.gamemode = {

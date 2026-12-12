@@ -19,17 +19,46 @@ in
     programs.nix-ld = {
       enable = true;
       libraries = with pkgs; [
-        # Add common dynamic libraries that programs might need
-        stdenv.cc.cc
+        # general
+        stdenv.cc.cc.lib
         openssl
         curl
-        glib
         util-linux
-        glibc
         icu
         libunwind
         libuuid
         zlib
+
+        # electron / cypress
+        glib
+        nss
+        nspr
+        dbus
+        atk
+        at-spi2-atk
+        at-spi2-core
+        cups
+        libdrm
+        expat
+        libxkbcommon
+        pango
+        cairo
+        alsa-lib
+        mesa
+        libgbm
+        gtk3
+        gdk-pixbuf
+        libx11
+        libxcomposite
+        libxdamage
+        libxext
+        libxfixes
+        libxrandr
+        libxcb
+        libxscrnsaver
+        libxtst
+        libxshmfence
+        systemd
       ];
     };
   };

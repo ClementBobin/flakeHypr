@@ -4,16 +4,24 @@
   inputs = {
     # User's nixpkgs - for user packages
     nixpkgs = {
-      # url = "github:nixos/nixpkgs/nixos-unstable"; # uncomment this if you know what you're doing
+      #url = "github:nixos/nixpkgs/nixos-unstable";
       follows = "hydenix/nixpkgs";
     };
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nix-gaming.url = "github:fufexan/nix-gaming";
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Hydenix and its nixpkgs - kept separate to avoid conflicts
-    #hydenix.url = "path:/home/mirage/Documents/dev/multi-stack-project/nixos/hydenix";
-    hydenix.url = "github:ClementBobin/hydenix/v1.19.0";
-    nixos-hardware.url = "github:nixos/nixos-hardware/master";
+    hydenix.url = "path:/home/mirage/Documents/dev/multi-stack-project/nixos/hydenix";
+    #hydenix.url = "github:ClementBobin/hydenix/v1.19.0";
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     linux-wallpaper-engine.url = "github:jagrat7/linux-wallpaper-engine";
   };
@@ -34,10 +42,10 @@
               allowUnfree = true;
               permittedInsecurePackages = [
                 "electron-41.9.1"
-                "electron-41.10.6"
+                "electron-41.10.7"
               ];
             };
-            overlays = [ inputs.hydenix.overlays.default ];
+            #overlays = [ inputs.hydenix.overlays.default ];
           };
         in
         inputs.nixpkgs.lib.nixosSystem {
@@ -45,13 +53,13 @@
           specialArgs = {
             inherit inputs system;
             vars = vars // extraVars;
-            pkgs-unstable = import inputs.nixpkgs-unstable {
-              inherit system;
-              config = {
-                allowUnfree = true;
-                permittedInsecurePackages = [ "electron-41.10.6" ];
-              };
-            };
+            # pkgs-unstable = import inputs.nixpkgs-unstable {
+            #   inherit system;
+            #   config = {
+            #     allowUnfree = true;
+            #     permittedInsecurePackages = [ "electron-41.10.7" ];
+            #   };
+            # };
           };
           modules = [
             ./hosts/${hostname}

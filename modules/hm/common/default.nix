@@ -13,10 +13,11 @@ in
     ./dev/languages/node.nix
     ./dev/languages/php.nix
     ./dev/languages/python.nix
-    ./dev/tools/opencode.nix
     ./dev/tools/git-action.nix
     ./dev/tools/gitleaks
+    ./dev/tools/maestro.nix
     ./dev/tools/nix.nix
+    ./dev/tools/opencode.nix
     ./dev/tools/prisma.nix
 
     ./documentation/obsidian.nix

@@ -12,7 +12,7 @@ with lib;
 let
   cfg = config.desktops.hydenix;
 
-  configHydenix = import ./configHydenix.nix { inherit lib config; };
+  configShell = import ./configShell.nix { inherit lib config; };
 
   # Validate hostnames
   validHostnames = [ "fern" "oak" "pine" "cedar" "sapling" "clover" ];
@@ -20,7 +20,7 @@ in
 {
 
   imports = [
-    ../common
+    ../../common
     inputs.hydenix.homeModules.default
   ];
 
@@ -50,8 +50,6 @@ in
           "Pixel Dream"
           "Rain Dark"
           "Rosé Pine"
-          "Timeless Dream"
-          "Oregairu"
           "Obsidian-Purple"
           "Nier"
           "Green Lush"
@@ -136,11 +134,6 @@ in
           source = ./nvidia-run.sh;
           executable = true;
         };
-      };
-      shellAliases = {
-        run-gittype = "nix run github:unhappychoice/gittype";
-        run-gitlogue = "nix run github:unhappychoice/gitlogue";
-        run-deadnix = "nix run github:astro/deadnix";
       };
     };
   };

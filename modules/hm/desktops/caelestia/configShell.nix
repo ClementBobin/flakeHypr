@@ -89,7 +89,7 @@ in
 
     -- Toggle between US and FR keyboard layouts with setxkbmap and send a notification
     _F = {description = "[Keyboard|Layout] toggle between US and FR layouts"}
-    hl.bind(MOD .. " + SHIFT + K", hl.dsp.exec_cmd("bash -c 'if setxkbmap -query | grep -q \"layout:[[:space:]]*fr\"; then setxkbmap us && notify-send \"Keyboard\" \"Switched to US\"; else setxkbmap fr && notify-send \"Keyboard\" \"Switched to FR\"; fi'"), _F)
+    hl.bind(MOD .. " + ALT + K", hl.dsp.exec_cmd("bash -c 'if setxkbmap -query | grep -q \"layout:[[:space:]]*fr\"; then setxkbmap us && notify-send \"Keyboard\" \"Switched to US\"; else setxkbmap fr && notify-send \"Keyboard\" \"Switched to FR\"; fi'"), _F)
 
     -- Toggle between editing and previous workflow with hyde-shell and send a notification
     _F = {description = "[Workflow|Toggle] toggle between editing and previous workflow"}

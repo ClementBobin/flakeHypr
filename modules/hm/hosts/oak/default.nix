@@ -25,9 +25,8 @@
       };
       multimedia = {
         wallpaper-engine.enable = true;
-        editing.image.enable = true;
         player = {
-          clients = ["mpv" "jellyfin-client"];
+          clients = ["mpv" "jellyfin-client" "ani-cli"];
           jellyfin.rpc = true;
         };
       };
@@ -39,9 +38,9 @@
         environments = {
           ides = ["vs-code" "datagrip" "rider"];
           containers = {
-            engine = ["podman"];
-            enableSocket = true;
-            hostUid = 1001;
+            engine = ["docker"];
+            # enableSocket = true;
+            # hostUid = 1001;
             tui.enable = true;
             overrideAliases = true;
           };
@@ -51,15 +50,18 @@
             enable = true;
             extraPackages = ["dotnet-ef"];
           };
-          node.enable = true;
+          node = {
+            enable = true;
+            packageManager = "bun";
+          };
           python.enable = true;
         };
         tools = {
-          git-action.packages = ["act"];
           nix.enable = true;
-          gitleaks.enable = false;
+          #gitleaks.enable = false;
           prisma.enable = true;
           opencode.enable = true;
+          maestro.enable = true;
         };
       };
       communication = {

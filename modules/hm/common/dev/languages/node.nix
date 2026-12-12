@@ -20,6 +20,7 @@ let
     managerPkg = {
       pnpm = pkgs.pnpm;
       yarn = pkgs.yarn;
+      bun = pkgs.bun;
       npm = null;    # npm ships with node, no extra package
     }.${cfg.packageManager};
   in lib.filter (x: x != null) [ nodePkg managerPkg ];
@@ -30,7 +31,7 @@ in
   options.modules.hm.dev.languages.node = {
     enable = lib.mkEnableOption "Enable Node.js development environment";
     packageManager = lib.mkOption {
-      type = lib.types.enum [ "pnpm" "yarn" "npm" ];
+      type = lib.types.enum [ "pnpm" "yarn" "npm" "bun" ];
       default = "pnpm";
       description = "Package manager to use for Node.js development";
     };

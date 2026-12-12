@@ -12,10 +12,14 @@ let
   openfortivpn-script = pkgs.writeShellScript "openfortivpn-vpn"
     (builtins.readFile ./openfortivpn.sh);
 
+  openvpn-script = pkgs.writeShellScript "openvpn-vpn"
+    (builtins.readFile ./openvpn-vpn.sh);
+
   # ── Unified `vpn` dispatcher ──────────────────────────────────────────────
   #
   #   vpn wg  [up|down|status|config|edit|menu]
   #   vpn of  [up|down|status|config|edit|menu]
+  #   vpn ov  [up|down|status|config|edit|menu]
   #   vpn     → interactive picker then delegates
   #
   vpn-tool = pkgs.writeShellScriptBin "vpn" ''
@@ -26,8 +30,9 @@ let
       echo "Backends:"
       echo "  wg, wireguard      WireGuard (wg*.conf in ~/vpn)"
       echo "  of, openforti      OpenFortiVPN (vpn-config* in ~/vpn)"
+      echo "  ov, openvpn        OpenVPN (*.ovpn in ~/vpn)"
       echo ""
-      echo "Commands (same for both backends):"
+      echo "Commands (same for all backends):"
       echo "  up      Start VPN"
       echo "  down    Stop VPN"
       echo "  status  Show status"
@@ -45,20 +50,25 @@ let
         shift
         exec ${openfortivpn-script} "''${@}"
         ;;
+      ov|openvpn)
+        shift
+        exec ${openvpn-script} "''${@}"
+        ;;
       -h|--help|help)
         usage
         ;;
       "")
-        # No argument: present a backend picker then hand off
         echo ""
         echo "Select VPN backend:"
         echo "  1) WireGuard"
         echo "  2) OpenFortiVPN"
+        echo "  3) OpenVPN"
         echo ""
-        read -rp "Choice [1/2]: " choice
+        read -rp "Choice [1/3]: " choice
         case "$choice" in
           1) exec ${wireguard-script} ;;
           2) exec ${openfortivpn-script} ;;
+          3) exec ${openvpn-script} ;;
           *) echo "Invalid choice"; exit 1 ;;
         esac
         ;;
@@ -78,10 +88,10 @@ in {
   options.modules.system.networks = {
 
     vpn = mkOption {
-      type = types.listOf (types.enum [ "tailscale" "wireguard" "openfortivpn" "tor" ]);
+      type = types.listOf (types.enum [ "tailscale" "wireguard" "openfortivpn" "openvpn" "tor" ]);
       default = [];
       description = "List of VPN services to enable.";
-      example = [ "wireguard" "openfortivpn" ];
+      example = [ "wireguard" "openfortivpn" "openvpn" ];
     };
 
     # ── Tailscale ────────────────────────────────────────────────────────────
@@ -100,6 +110,7 @@ in {
         Directory containing VPN configuration files.
           WireGuard:    wg*.conf
           OpenFortiVPN: vpn-config* or openforti*.conf
+          OpenVPN:      *.ovpn or openvpn*.conf
       '';
       example = "/home/alice/vpn";
     };
@@ -139,8 +150,9 @@ in {
     wireguardEnabled    = lib.elem "wireguard"    cfg.vpn;
     openfortivpnEnabled = lib.elem "openfortivpn" cfg.vpn;
     torEnabled          = lib.elem "tor"          cfg.vpn;
+    openvpnEnabled      = lib.elem "openvpn"      cfg.vpn;
 
-    anyVpnTool          = wireguardEnabled || openfortivpnEnabled;
+    anyVpnTool     = wireguardEnabled || openfortivpnEnabled || openvpnEnabled;
 
     tsCfg = {
       ssh      = !cfg.tailscale.disable-ssh;
@@ -189,6 +201,17 @@ in {
 
       environment.etc."vpn-scripts/openfortivpn-vpn.sh" = {
         source = openfortivpn-script;
+        mode   = "0755";
+      };
+    })
+
+    # ── OpenVPN ───────────────────────────────────────────────────────────────
+
+    (lib.mkIf openvpnEnabled {
+      environment.systemPackages = [ pkgs.openvpn ];
+
+      environment.etc."vpn-scripts/openvpn-vpn.sh" = {
+        source = openvpn-script;
         mode   = "0755";
       };
     })

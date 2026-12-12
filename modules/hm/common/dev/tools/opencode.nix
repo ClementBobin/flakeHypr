@@ -1,4 +1,4 @@
-{ pkgs, lib, config, ... }:
+{ pkgs-unstable, lib, config, ... }:
 let
   cfg = config.modules.hm.dev.tools.opencode;
 in
@@ -8,9 +8,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs; [
-      opencode
+    home.packages = with pkgs-unstable; [
       opencode-desktop
+      opencode
     ];
   };
 }
