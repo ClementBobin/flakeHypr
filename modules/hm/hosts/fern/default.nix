@@ -1,11 +1,14 @@
+{ self, ... }:
 {
-  imports = [
-    ../../common
-    ../../desktops/hydenix/shellHydenix.nix
-  ];
+  flake.modules.homeManager.fern =
+    {
+      imports = [
+        self.modules.homeManager.hydenix
+      ];
 
-  desktops.hydenix = {
-    enable = true;
-    hostname = "fern";
-  };
+      desktops.hydenix = {
+        enable = true;
+        hostname = "fern";
+      };
+    };
 }

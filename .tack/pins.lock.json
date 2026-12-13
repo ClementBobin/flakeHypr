@@ -31,6 +31,14 @@
     "narHash": "sha256-0y13MwGpoeVo4acTMQbqhcAkmw2quGrLfBQ6xf06fJo=",
     "lastModified": 1790428471
   },
+  "import-tree": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110
+  },
   "linux-wallpaper-engine": {
     "type": "github",
     "owner": "jagrat7",

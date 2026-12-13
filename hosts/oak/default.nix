@@ -5,7 +5,6 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system/hosts/oak
 
     hardware-modules.asus-fa507nv
     hardware-modules.common-pc-ssd

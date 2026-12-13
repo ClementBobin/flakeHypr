@@ -3,7 +3,6 @@
 {
   imports = [
     (modulesPath + "/virtualisation/proxmox-lxc.nix")
-    ../../modules/system/hosts/cedar
   ];
 
   nix.settings.sandbox = false;

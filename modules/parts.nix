@@ -41,11 +41,15 @@ let
         # Hydenix's Home Manager matches the release of the pinned nixpkgs.
         inputs.hydenix.inputs.home-manager.nixosModules.home-manager
         inputs.hydenix.nixosModules.default
+        self.modules.nixos.common
+        self.modules.nixos.${name}
         ../hosts/${name}
       ];
     };
 in
 {
+  imports = [ inputs.flake-parts.flakeModules.modules ];
+
   systems = [ "x86_64-linux" ];
 
   flake.nixosConfigurations = lib.mapAttrs mkHost hosts // {
@@ -67,11 +71,11 @@ in
       packages =
         lib.mapAttrs (name: _: self.nixosConfigurations.${name}.config.system.build.toplevel) hosts
         // {
-          fluxer = pkgs.callPackage ./wrapper/fluxer.nix { };
-          maestro-studio = pkgs.callPackage ./wrapper/maestro-studio.nix { };
-          ops-deploy = pkgs.callPackage ./wrapper/ops-deploy.nix { };
-          scalar = (pkgs.callPackage ./wrapper/scalar.nix { config = { }; }).scalarApp;
-          velo = pkgs.callPackage ./wrapper/velo.nix { };
+          fluxer = pkgs.callPackage ./_wrapper/fluxer.nix { };
+          maestro-studio = pkgs.callPackage ./_wrapper/maestro-studio.nix { };
+          ops-deploy = pkgs.callPackage ./_wrapper/ops-deploy.nix { };
+          scalar = (pkgs.callPackage ./_wrapper/scalar.nix { config = { }; }).scalarApp;
+          velo = pkgs.callPackage ./_wrapper/velo.nix { };
         };
     };
 }

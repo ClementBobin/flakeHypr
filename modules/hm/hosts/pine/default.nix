@@ -1,11 +1,15 @@
+{ self, ... }:
 {
-  imports = [
-    ../cedar
-    ../../desktops/hydenix/shellHydenix.nix
-  ];
+  flake.modules.homeManager.pine =
+    {
+      imports = [
+        self.modules.homeManager.cedar
+        self.modules.homeManager.hydenix
+      ];
 
-  desktops.hydenix = {
-    enable = true;
-    hostname = "pine";
-  };
+      desktops.hydenix = {
+        enable = true;
+        hostname = "pine";
+      };
+    };
 }

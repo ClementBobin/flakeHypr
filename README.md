@@ -56,6 +56,7 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 ├── flake.nix               # flake-parts imports; inputs are in .tack/
 ├── hosts/<host>/           # Machine settings: boot, hardware, stateVersion
 ├── modules/
+│   │                       # Every .nix file here is loaded by import-tree (except _*/)
 │   ├── meta.nix            # Host inventory (user, Home Manager source, deploy address)
 │   ├── parts.nix           # Builds nixosConfigurations and packages from the inventory
 │   ├── devshell.nix        # nix develop
@@ -66,7 +67,7 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 │   ├── hm/common/          # Shared Home Manager modules
 │   ├── hm/desktops/        # hydenix and caelestia desktop layers
 │   ├── hm/hosts/<host>/    # Which user features a host enables
-│   └── wrapper/            # Custom packages and the ops-deploy script
+│   └── _wrapper/           # Custom packages and the ops-deploy script
 ├── secretspec.toml         # Which secrets exist; values live in Bitwarden
 └── .envrc                  # direnv loads the dev shell
 ```

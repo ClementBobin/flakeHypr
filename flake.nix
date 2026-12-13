@@ -13,13 +13,5 @@
           inherit self;
         };
     in
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [
-        ./modules/meta.nix
-        ./modules/parts.nix
-        ./modules/devshell.nix
-        ./modules/formatter.nix
-        ./modules/deploy.nix
-      ];
-    };
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

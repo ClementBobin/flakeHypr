@@ -27,3 +27,6 @@ url = "github:jagrat7/linux-wallpaper-engine/27cb7f959a1ca1221526b3b436deeffa6c3
 [inputs.deploy-rs]
 url = "github:serokell/deploy-rs/56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.import-tree]
+url = "github:denful/import-tree/eb1b52eaecc57f7c136d07ae8a93e724dfecac46"

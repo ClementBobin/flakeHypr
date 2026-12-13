@@ -5,7 +5,6 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system/hosts/birch-seed
 
     hardware-modules.common-pc-ssd
     hardware-modules.common-hidpi
