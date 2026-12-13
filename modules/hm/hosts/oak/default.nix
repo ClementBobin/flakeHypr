@@ -5,18 +5,18 @@
 
     {
       imports = [
-        #self.modules.homeManager.hydenix
-        self.modules.homeManager.caelestia
+        self.modules.homeManager.hydenix
+        # self.modules.homeManager.caelestia
       ];
 
       config = {
-        # desktops.hydenix = {
-        #   enable = true;
-        #   hostname = "oak";
-        #   random = "all";
-        # };
+        desktops.hydenix = {
+          enable = true;
+          hostname = "oak";
+          random = "all";
+        };
 
-        desktops.caelestia.enable = true;
+        # desktops.caelestia.enable = true;
 
         home.packages = with pkgs; [
           flatpak
