@@ -8,7 +8,7 @@
       # Define all available games
       availableGames = {
         minecraft = {
-          packages = with pkgs; [ prismlauncher jdk21 gcc glibc ];
+          packages = with pkgs; [ prismlauncher gcc glibc ];
           description = "Minecraft Launcher with PrismLauncher";
         };
         titanfall2 = {

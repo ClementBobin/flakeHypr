@@ -17,7 +17,6 @@
 
         home.packages = with pkgs; [
           flatpak
-          cloudflared
         ];
 
         modules.hm = {
@@ -66,6 +65,7 @@
                 packageManager = "bun";
               };
               python.enable = true;
+              java.enable = true;
             };
             tools = {
               nix.enable = true;
