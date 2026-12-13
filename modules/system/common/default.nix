@@ -11,5 +11,6 @@
     ./security
     ./users
     ./virtualisation
+    ./vm
   ];
 }

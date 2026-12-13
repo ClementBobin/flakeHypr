@@ -105,7 +105,7 @@ Inputs are pinned with [tack](https://github.com/manic-systems/tack) in `.tack/p
 
 ```bash
 tack look                # what has moved upstream
-tack update <name>       # update one pin (remove its `frozen` line first)
+tack update <name>       # update one pin (edit its url first)
 tack undo                # revert the last change
 ```
 

@@ -8,7 +8,6 @@
       inputs =
         (import ./.tack) {
           overrides = args.tackOverrides or { };
-          flakeInputs = args;
         }
         // {
           inherit self;

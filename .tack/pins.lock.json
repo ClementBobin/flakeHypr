@@ -1,0 +1,66 @@
+{
+  "caelestia-shell": {
+    "type": "github",
+    "owner": "caelestia-dots",
+    "repo": "shell",
+    "rev": "b67a32cb6b74ad29223f79c2fbf76fd30089064d",
+    "narHash": "sha256-Mx4yPLjbh9of4lsSR3nsxaPx9TgCTx6+Z6e8EPHgi7Y=",
+    "lastModified": 1796535254
+  },
+  "deploy-rs": {
+    "type": "github",
+    "owner": "serokell",
+    "repo": "deploy-rs",
+    "rev": "56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a",
+    "narHash": "sha256-qXGanHYAkL9Jrm1B95Objemsn1XQRIwNNgLMizboyeM=",
+    "lastModified": 1796925338
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493
+  },
+  "hydenix": {
+    "type": "git",
+    "url": "file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix",
+    "ref": "HEAD",
+    "rev": "31691abb1e3255821cbacdeae8402c393faa69d6",
+    "narHash": "sha256-0y13MwGpoeVo4acTMQbqhcAkmw2quGrLfBQ6xf06fJo=",
+    "lastModified": 1790428471
+  },
+  "linux-wallpaper-engine": {
+    "type": "github",
+    "owner": "jagrat7",
+    "repo": "linux-wallpaper-engine",
+    "rev": "27cb7f959a1ca1221526b3b436deeffa6c3a683b",
+    "narHash": "sha256-O5a0yhmI8PsoLvcijtCQog94eCJTRnQTXkI3BT8dryI=",
+    "lastModified": 1790121051
+  },
+  "nix-gaming": {
+    "type": "github",
+    "owner": "fufexan",
+    "repo": "nix-gaming",
+    "rev": "b193ce18777d01469dbeb3b9c4110de2426e0edf",
+    "narHash": "sha256-srUVCAD22Bcbg6GJbZEijDI22HMD6Lo2qOoUKtH22dg=",
+    "lastModified": 1790483338
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "d31a9b2676c62b7cdbffb788088d958b4530089b",
+    "narHash": "sha256-hEHTLdjJ0goKe43HoPq2LWAU5T28hB5Q4qFVKiXXE+c=",
+    "lastModified": 1790417811
+  },
+  "nixpkgs-unstable": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+    "narHash": "sha256-ZoxIApko70jCdbH3l20HWXOBaT2HZd87orzd2yJ9dVE=",
+    "lastModified": 1790578696
+  }
+}
