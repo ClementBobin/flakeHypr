@@ -10,7 +10,7 @@
           pkgs.nixfmt
           pkgs-unstable.secretspec
           pkgs-unstable.tack
-          self'.packages.ops-deploy
+          self'.packages.nix-deploy
         ];
 
         SECRETSPEC_PROVIDER = "bw://";
