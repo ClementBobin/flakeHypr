@@ -53,7 +53,7 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 ## 📁 Contents / Structure
 
 ```
-├── flake.nix               # Inputs and the flake-parts imports
+├── flake.nix               # flake-parts imports; inputs are in .tack/
 ├── hosts/<host>/           # Machine settings: boot, hardware, stateVersion
 ├── modules/
 │   ├── meta.nix            # Host inventory (user, Home Manager source, deploy address)
@@ -99,8 +99,18 @@ secretspec run -- <command>               # run with secrets in the environment
 
 Secrets are resolved when you run a command. NixOS does not decrypt them at boot.
 
-`hydenix` points at a local checkout. On a machine without it, add
-`--override-input hydenix github:ClementBobin/hydenix/v1.19.0`.
+### Inputs
+
+Inputs are pinned with [tack](https://github.com/manic-systems/tack) in `.tack/pins.toml`.
+
+```bash
+tack look                # what has moved upstream
+tack update <name>       # update one pin (remove its `frozen` line first)
+tack undo                # revert the last change
+```
+
+`hydenix` points at a local checkout. On a machine without it, change its `url` in
+`.tack/pins.toml` to `github:ClementBobin/hydenix/v1.19.0` and run `tack update hydenix`.
 
 ---
 

@@ -1,0 +1,37 @@
+# Pins for this flake. `frozen` holds each one at the revision that flake.lock
+# had, so the move to tack upgrades nothing. To upgrade a pin, remove its
+# `frozen` line and run `tack update <name>`.
+
+# The system nixpkgs follows hydenix to avoid two diverging package sets.
+[inputs.nixpkgs]
+follows = "hydenix/nixpkgs"
+
+# Local checkout. Elsewhere use "github:ClementBobin/hydenix/v1.19.0".
+[inputs.hydenix]
+url = "path:/home/mirage/Documents/dev/multi-stack-project/nixos/hydenix"
+
+[inputs.nixpkgs-unstable]
+url = "github:nixos/nixpkgs/nixos-unstable"
+frozen = "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+frozen = "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc"
+
+[inputs.nix-gaming]
+url = "github:fufexan/nix-gaming"
+frozen = "b193ce18777d01469dbeb3b9c4110de2426e0edf"
+
+[inputs.caelestia-shell]
+url = "github:caelestia-dots/shell"
+frozen = "b67a32cb6b74ad29223f79c2fbf76fd30089064d"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.linux-wallpaper-engine]
+url = "github:jagrat7/linux-wallpaper-engine"
+frozen = "27cb7f959a1ca1221526b3b436deeffa6c3a683b"
+
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+frozen = "56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a"
+follows = { nixpkgs = "nixpkgs" }
