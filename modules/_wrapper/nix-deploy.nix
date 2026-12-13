@@ -1,13 +1,13 @@
 { writeShellApplication, deploy-rs, nixos-rebuild }:
 writeShellApplication {
-  name = "ops-deploy";
+  name = "nix-deploy";
   runtimeInputs = [
     deploy-rs
     nixos-rebuild
   ];
   text = ''
     usage() {
-      echo "usage: ops-deploy <build|push> <host>   (run from the flake root)" >&2
+      echo "usage: nix-deploy <build|push> <host>   (run from the flake root)" >&2
       exit 1
     }
     [ "$#" -eq 2 ] || usage

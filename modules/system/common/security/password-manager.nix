@@ -7,7 +7,7 @@
 
       # Map password managers to their packages
       passwordManagerToPackage = with pkgs; {
-        bitwarden = [ bitwarden-desktop ];
+        bitwarden = [ bitwarden-desktop bitwarden-cli ];
       };
 
       # YubiKey packages

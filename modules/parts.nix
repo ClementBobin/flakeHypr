@@ -73,7 +73,7 @@ in
         // {
           fluxer = pkgs.callPackage ./_wrapper/fluxer.nix { };
           maestro-studio = pkgs.callPackage ./_wrapper/maestro-studio.nix { };
-          ops-deploy = pkgs.callPackage ./_wrapper/ops-deploy.nix { };
+          nix-deploy = pkgs.callPackage ./_wrapper/nix-deploy.nix { };
           scalar = (pkgs.callPackage ./_wrapper/scalar.nix { config = { }; }).scalarApp;
           velo = pkgs.callPackage ./_wrapper/velo.nix { };
         };

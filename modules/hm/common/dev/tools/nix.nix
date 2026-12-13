@@ -18,6 +18,7 @@
           nix-output-monitor
           nix-fast-build
           openssl
+          devenv
         ]);
 
         # Programs configuration should be inside the config block

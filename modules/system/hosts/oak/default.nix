@@ -17,6 +17,8 @@
         };
         nix = {
           polkit.enable = true;
+          secretspec.enable = true;
+          tack.enable = true;
         };
         games = {
           clients = ["steam"];
@@ -42,7 +44,9 @@
           shared.enable = true;
           gui.enable = true;
         };
-        security.passwordManager.backend = ["bitwarden"];
+        security = {
+          passwordManager.backend = ["bitwarden"];
+        };
         dev = {
           languages.android.enable = true;
           environments.enable = true;

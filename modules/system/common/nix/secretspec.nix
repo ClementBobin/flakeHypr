@@ -4,16 +4,14 @@
     # resolved at run time; nothing is decrypted at boot.
     { lib, config, pkgs, pkgs-unstable, ... }:
     let
-      cfg = config.modules.system.security.secretspec;
+      cfg = config.modules.system.nix.secretspec;
     in
     {
-      options.modules.system.security.secretspec.enable =
+      options.modules.system.nix.secretspec.enable =
         lib.mkEnableOption "SecretSpec with the Bitwarden CLI";
 
       config = lib.mkIf cfg.enable {
         environment.systemPackages = [
-          pkgs.bitwarden-cli
-          # The Bitwarden provider needs SecretSpec 0.18 or newer.
           pkgs-unstable.secretspec
         ];
       };
