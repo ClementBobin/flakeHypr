@@ -4,7 +4,7 @@
     ./fail2ban.nix
     ./firewall.nix
     ./password-manager.nix
-    ./sops.nix
+    ./secretspec.nix
     ./ssh.nix
   ];
 }

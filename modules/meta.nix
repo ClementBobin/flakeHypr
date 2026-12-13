@@ -11,11 +11,6 @@ let
         default = "mirage";
         description = "Primary user of the machine.";
       };
-      homeManager = mkOption {
-        type = types.enum [ "hydenix" "upstream" ];
-        default = "hydenix";
-        description = "Which Home Manager input provides the NixOS module.";
-      };
       allowBroken = mkOption {
         type = types.bool;
         default = false;
@@ -38,11 +33,8 @@ in
 
   config.meta.hosts = {
     oak = { };
-    birch-seed = {
-      user = "fanny";
-      homeManager = "upstream";
-    };
-    cedar.homeManager = "upstream";
+    birch-seed.user = "fanny";
+    cedar = { };
     fern.allowBroken = true;
     pine = { };
   };

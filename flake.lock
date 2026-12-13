@@ -223,26 +223,6 @@
         "type": "github"
       }
     },
-    "home-manager": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
     "home-manager_2": {
       "inputs": {
         "nixpkgs": [
@@ -655,7 +635,6 @@
         "caelestia-shell": "caelestia-shell",
         "deploy-rs": "deploy-rs",
         "flake-parts": "flake-parts_3",
-        "home-manager": "home-manager",
         "hydenix": "hydenix",
         "linux-wallpaper-engine": "linux-wallpaper-engine",
         "nix-gaming": "nix-gaming",
@@ -663,28 +642,7 @@
           "hydenix",
           "nixpkgs"
         ],
-        "nixpkgs-unstable": "nixpkgs-unstable_2",
-        "sops-nix": "sops-nix"
-      }
-    },
-    "sops-nix": {
-      "locked": {
-        "lastModified": 1796436265,
-        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "type": "github"
-      },
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs-unstable": "nixpkgs-unstable_2"
       }
     },
     "spicetify-nix": {

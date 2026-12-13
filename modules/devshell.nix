@@ -1,17 +1,19 @@
 {
   perSystem =
-    { pkgs, self', ... }:
+    { pkgs, pkgs-unstable, self', ... }:
     {
       devShells.default = pkgs.mkShell {
         packages = [
-          pkgs.age
+          pkgs.bitwarden-cli
           pkgs.deploy-rs
           pkgs.nh
           pkgs.nixfmt
-          pkgs.sops
-          pkgs.ssh-to-age
+          pkgs-unstable.secretspec
+          pkgs-unstable.tack
           self'.packages.ops-deploy
         ];
+
+        SECRETSPEC_PROVIDER = "bw://";
       };
     };
 }

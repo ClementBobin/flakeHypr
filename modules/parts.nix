@@ -27,8 +27,6 @@ let
         inherit system;
         config = nixpkgsConfig;
       };
-      home-manager =
-        if host.homeManager == "upstream" then inputs.home-manager else inputs.hydenix.inputs.home-manager;
     in
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
@@ -40,7 +38,8 @@ let
       };
       modules = [
         { nixpkgs.pkgs = pkgs; }
-        home-manager.nixosModules.home-manager
+        # Hydenix's Home Manager matches the release of the pinned nixpkgs.
+        inputs.hydenix.inputs.home-manager.nixosModules.home-manager
         inputs.hydenix.nixosModules.default
         ../hosts/${name}
       ];
@@ -57,6 +56,10 @@ in
     { system, pkgs, ... }:
     {
       _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config = nixpkgsConfig;
+      };
+      _module.args.pkgs-unstable = import inputs.nixpkgs-unstable {
         inherit system;
         config = nixpkgsConfig;
       };

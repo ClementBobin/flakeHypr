@@ -67,7 +67,8 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 │   ├── hm/desktops/        # hydenix and caelestia desktop layers
 │   ├── hm/hosts/<host>/    # Which user features a host enables
 │   └── wrapper/            # Custom packages and the ops-deploy script
-└── secrets/                # sops examples; encrypt before committing
+├── secretspec.toml         # Which secrets exist; values live in Bitwarden
+└── .envrc                  # direnv loads the dev shell
 ```
 
 ### Adding a host
@@ -79,10 +80,24 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 ### Commands
 
 ```bash
-nix develop                    # deploy-rs, sops, age, nh, nixfmt, ops-deploy
+direnv allow                   # or: nix develop (deploy-rs, secretspec, bw, tack, nh, ops-deploy)
 ops-deploy build <host>        # build without switching
 ops-deploy push <host>         # needs deploy.hostname in meta.nix
 ```
+
+### Secrets
+
+[SecretSpec](https://secretspec.dev/) declares secrets in `secretspec.toml` and reads
+them from Bitwarden. Nothing secret is stored in this repository.
+
+```bash
+bw login                                  # once
+export BW_SESSION="$(bw unlock --raw)"    # each terminal
+secretspec set GITHUB_TOKEN               # store a value
+secretspec run -- <command>               # run with secrets in the environment
+```
+
+Secrets are resolved when you run a command. NixOS does not decrypt them at boot.
 
 `hydenix` points at a local checkout. On a machine without it, add
 `--override-input hydenix github:ClementBobin/hydenix/v1.19.0`.

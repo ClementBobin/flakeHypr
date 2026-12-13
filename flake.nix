@@ -12,10 +12,6 @@
     #   --override-input hydenix github:ClementBobin/hydenix/v1.19.0
     hydenix.url = "path:/home/mirage/Documents/dev/multi-stack-project/nixos/hydenix";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-gaming.url = "github:fufexan/nix-gaming";
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
@@ -25,10 +21,6 @@
 
     deploy-rs = {
       url = "github:serokell/deploy-rs";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
