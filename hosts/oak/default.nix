@@ -27,6 +27,8 @@ in
     };
   };
 
+  virtualisation.vmVariant.systemd.services.battery-charge-threshold.enable = lib.mkForce false;
+
   boot.kernelParams = [ "amdgpu.freesync_video=0" ];
 
   system.stateVersion = "26.05";
