@@ -6,6 +6,7 @@ let
   nixpkgsConfig = {
     allowUnfree = true;
     permittedInsecurePackages = [
+      "electron-39.8.10"
       "electron-41.9.1"
       "electron-41.10.6"
       "electron-41.10.7"

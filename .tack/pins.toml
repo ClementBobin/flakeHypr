@@ -30,3 +30,6 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.import-tree]
 url = "github:denful/import-tree/eb1b52eaecc57f7c136d07ae8a93e724dfecac46"
+
+[all_follow]
+nixpkgs = "nixpkgs"
