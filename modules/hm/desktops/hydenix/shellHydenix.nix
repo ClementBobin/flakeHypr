@@ -99,7 +99,7 @@
           git = {
             enable = cfg.enable;
             name = "mirage";
-            email = "119869686+ClementBobin@users.noreply.github.com";
+            email = config.secretspec.secrets.GIT_EMAIL;
           };
           hyde.enable = cfg.enable;
           hyprland = {
