@@ -111,7 +111,7 @@ tack undo                # revert the last change
 ```
 
 `hydenix` points at a local checkout. On a machine without it, change its `url` in
-`.tack/pins.toml` to `github:ClementBobin/hydenix/v1.19.0` and run `tack update hydenix`.
+`.tack/pins.toml` to `github:Hydenix/shell/v1.19.0` and run `tack update hydenix`.
 
 ---
 
