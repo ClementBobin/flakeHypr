@@ -2,34 +2,34 @@
 # To upgrade one, edit its url and run `tack update <name>`.
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs/d31a9b2676c62b7cdbffb788088d958b4530089b"
+url = "github:NixOS/nixpkgs"
 
 [inputs.hydenix]
-url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix"
+url = "github:Hydenix/shell/v2.0.0"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.nixpkgs-unstable]
-url = "github:NixOS/nixpkgs/7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+url = "github:NixOS/nixpkgs/nixos-unstable"
 
 [inputs.flake-parts]
-url = "github:hercules-ci/flake-parts/63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc"
+url = "github:hercules-ci/flake-parts"
 
 [inputs.nix-gaming]
-url = "github:fufexan/nix-gaming/b193ce18777d01469dbeb3b9c4110de2426e0edf"
+url = "github:fufexan/nix-gaming"
 
 [inputs.caelestia-shell]
-url = "github:caelestia-dots/shell/b67a32cb6b74ad29223f79c2fbf76fd30089064d"
+url = "github:caelestia-dots/shell"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.linux-wallpaper-engine]
-url = "github:jagrat7/linux-wallpaper-engine/27cb7f959a1ca1221526b3b436deeffa6c3a683b"
+url = "github:jagrat7/linux-wallpaper-engine"
 
 [inputs.deploy-rs]
-url = "github:serokell/deploy-rs/56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a"
+url = "github:serokell/deploy-rs"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.import-tree]
-url = "github:denful/import-tree/eb1b52eaecc57f7c136d07ae8a93e724dfecac46"
+url = "github:denful/import-tree"
 
 [all_follow]
 nixpkgs = "nixpkgs"
