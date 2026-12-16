@@ -1,4 +1,18 @@
 {
+  "$declared": {
+    "caelestia-shell": "github:caelestia-dots/shell",
+    "deploy-rs": "github:serokell/deploy-rs",
+    "extra-pkgs": "github:Hydenix/extra-pkgs",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "hydenix": "github:Hydenix/shell/v2.0.0",
+    "import-tree": "github:denful/import-tree",
+    "linux-wallpaper-engine": "github:jagrat7/linux-wallpaper-engine",
+    "nix-gaming": "github:fufexan/nix-gaming",
+    "nixpkgs": "github:NixOS/nixpkgs",
+    "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
+    "settings-gtk": "github:Hydenix/settings-gtk",
+    "wallbash": "github:Hydenix/wallbash"
+  },
   "caelestia-shell": {
     "type": "github",
     "owner": "caelestia-dots",
@@ -14,6 +28,15 @@
     "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
     "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
     "lastModified": 1797272072
+  },
+  "extra-pkgs": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "extra-pkgs",
+    "rev": "df44c2df111033bb668cd2a5a9c0aa719e505066",
+    "narHash": "sha256-0NhcaIFsmefbzwSZRp+T6F/P/JT8b220jRx0w691jhw=",
+    "lastModified": 1797435968,
+    "public": true
   },
   "flake-parts": {
     "type": "github",
@@ -59,9 +82,10 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "a1bcd64d182548dec52583d6cd89410667f49519",
-    "narHash": "sha256-lla87jumUvRcse68gw2/TNh4k+ph3ewcLy3NiaVFGsg=",
-    "lastModified": 1797428517
+    "rev": "b87e3e77ad1906fff9d492fce06ff242b50f696a",
+    "narHash": "sha256-WQlNNb+HuQiaAIW0AnA4IAbHYma6zhZy5MmtvCfJa/I=",
+    "lastModified": 1797435583,
+    "public": true
   },
   "nixpkgs-unstable": {
     "type": "github",
@@ -70,5 +94,23 @@
     "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
     "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
     "lastModified": 1797333387
+  },
+  "settings-gtk": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "settings-gtk",
+    "rev": "b1fb7c6818cffda9354cb51b97cec0ff26c4178f",
+    "narHash": "sha256-EwmEZj3XDxwfeTaAJeGksYwsLVbkJHjKY1Sv9D8gues=",
+    "lastModified": 1797407729,
+    "public": true
+  },
+  "wallbash": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "wallbash",
+    "rev": "9650bd41699635f96fbd5f2bcd6ab04236895a57",
+    "narHash": "sha256-s6PJNgO3UKI1OwmG3LpVKc322UNHdwwoE+NZvJKenq4=",
+    "lastModified": 1797436419,
+    "public": true
   }
 }

@@ -8,6 +8,15 @@ url = "github:NixOS/nixpkgs"
 url = "github:Hydenix/shell/v2.0.0"
 follows = { nixpkgs = "nixpkgs" }
 
+[inputs.extra-pkgs]
+url = "github:Hydenix/extra-pkgs"
+
+[inputs.settings-gtk]
+url = "github:Hydenix/settings-gtk"
+
+[inputs.wallbash]
+url = "github:Hydenix/wallbash"
+
 [inputs.nixpkgs-unstable]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 

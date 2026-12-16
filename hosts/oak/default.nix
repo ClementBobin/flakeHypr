@@ -1,6 +1,6 @@
 { inputs, config, lib, ... }:
 let
-  hardware-modules = inputs.hydenix.inputs.nixos-hardware.nixosModules;
+  hardware-modules = inputs.hydenix.lib.inputs.nixos-hardware.nixosModules;
 in
 {
   imports = [

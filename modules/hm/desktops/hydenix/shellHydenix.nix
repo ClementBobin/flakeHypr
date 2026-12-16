@@ -23,6 +23,9 @@
 
       imports = [
         inputs.hydenix.homeModules.default
+        inputs.extra-pkgs.homeModules.default
+        inputs.settings-gtk.homeModules.default
+        inputs.wallbash.homeModules.default
       ];
 
       options.desktops.hydenix = {
@@ -90,43 +93,55 @@
           }
         ];
 
-        hydenix.hm = {
-          enable = true;
-          dolphin.enable = cfg.enable;
-          editors.enable = false;
-          browser.clients = ["zen"];
-          spotify.clients = ["spicetify"];
-          git = {
-            enable = cfg.enable;
-            name = "mirage";
-            email = config.secretspec.secrets.GIT_EMAIL;
+        hydenix = {
+          extensions = {
+            comma.enable = true;
+            browser.clients = ["zen"];
+            spotify.clients = ["spicetify"];
+            discord.clients = ["vesktop"];
+            git = {
+              enable = cfg.enable;
+              name = "mirage";
+              email = config.secretspec.secrets.GIT_EMAIL;
+            };
+            spicetify = {
+              enable = cfg.enable ;
+              theme = "text";
+              extensions = ["shuffle" "autoSkipExplicit" "autoVolume" "adblock" "coverAmbience"];
+              apps = ["marketplace" "ncsVisualizer"];
+              colorScheme = "Spotify";
+            };
           };
-          hyde.enable = cfg.enable;
-          hyprland = {
-            enable = cfg.enable;
-            extraConfig = configShell.hyprlandConfig;
+          hm = {
+            enable = true;
+            dolphin.enable = cfg.enable;
+            editors.enable = false;
+            hyde.enable = cfg.enable;
+            hyprland = {
+              enable = cfg.enable;
+              extraConfig = configShell.hyprlandConfig;
+            };
+            lockscreen.enable = cfg.enable;
+            notifications.enable = cfg.enable;
+            qt.enable = cfg.enable;
+            rofi.enable = cfg.enable;
+            screenshots.enable = cfg.enable;
+            social = {
+              enable = cfg.enable;
+              discord.enable = false;
+              vesktop.enable = cfg.enable;
+            };
+            awww.enable = cfg.enable;
+            theme = {
+              enable = cfg.enable;
+              active = "Tokyo Night";
+              themes = cfg.theme.themes;
+              random = cfg.random;
+            };
+            waybar.enable = cfg.enable;
+            wlogout.enable = cfg.enable;
+            xdg.enable = cfg.enable;
           };
-          management-utility.clients = ["nwg-displays"];
-          lockscreen.enable = cfg.enable;
-          notifications.enable = cfg.enable;
-          qt.enable = cfg.enable;
-          rofi.enable = cfg.enable;
-          screenshots.enable = cfg.enable;
-          social = {
-            enable = cfg.enable;
-            discord.enable = false;
-            vesktop.enable = cfg.enable;
-          };
-          awww.enable = cfg.enable;
-          theme = {
-            enable = cfg.enable;
-            active = "Tokyo Night";
-            themes = cfg.theme.themes;
-            random = cfg.random;
-          };
-          waybar.enable = cfg.enable;
-          wlogout.enable = cfg.enable;
-          xdg.enable = cfg.enable;
         };
 
         home = {

@@ -1,5 +1,11 @@
 # Turns the inventory in meta.nix into nixosConfigurations and packages.
-{ inputs, self, lib, config, ... }:
+{
+  inputs,
+  self,
+  lib,
+  config,
+  ...
+}:
 let
   inherit (config.meta) hosts;
 
@@ -40,7 +46,7 @@ let
       modules = [
         { nixpkgs.pkgs = pkgs; }
         # Hydenix's Home Manager matches the release of the pinned nixpkgs.
-        inputs.hydenix.inputs.home-manager.nixosModules.home-manager
+        inputs.hydenix.lib.inputs.home-manager.nixosModules.home-manager
         inputs.hydenix.nixosModules.default
         self.modules.nixos.common
         self.modules.nixos.${name}
