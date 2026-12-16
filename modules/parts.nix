@@ -16,6 +16,7 @@ let
       "electron-41.9.1"
       "electron-41.10.6"
       "electron-41.10.7"
+      "rider-2026.2.4"
     ];
   };
 

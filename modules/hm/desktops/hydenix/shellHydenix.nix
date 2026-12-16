@@ -101,7 +101,7 @@
             git = {
               enable = cfg.enable;
               name = "mirage";
-              email = config.secretspec.secrets.GIT_EMAIL;
+              email = "119869686+ClementBobin@users.noreply.github.com";
             };
             spicetify = {
               enable = cfg.enable ;
@@ -126,11 +126,6 @@
             qt.enable = cfg.enable;
             rofi.enable = cfg.enable;
             screenshots.enable = cfg.enable;
-            social = {
-              enable = cfg.enable;
-              discord.enable = false;
-              vesktop.enable = cfg.enable;
-            };
             awww.enable = cfg.enable;
             theme = {
               enable = cfg.enable;
