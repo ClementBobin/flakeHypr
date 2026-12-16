@@ -82,9 +82,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "b87e3e77ad1906fff9d492fce06ff242b50f696a",
-    "narHash": "sha256-WQlNNb+HuQiaAIW0AnA4IAbHYma6zhZy5MmtvCfJa/I=",
-    "lastModified": 1797435583,
+    "rev": "aea103d09123d6cf09d3d2ed012f8198e95a04ff",
+    "narHash": "sha256-+RutnjyrA7vViQD9LNLIWXlvNGkPWusb8lJTRpkdGtA=",
+    "lastModified": 1797446084,
     "public": true
   },
   "nixpkgs-unstable": {
@@ -99,9 +99,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "settings-gtk",
-    "rev": "b1fb7c6818cffda9354cb51b97cec0ff26c4178f",
-    "narHash": "sha256-EwmEZj3XDxwfeTaAJeGksYwsLVbkJHjKY1Sv9D8gues=",
-    "lastModified": 1797407729,
+    "rev": "7b24a0e060547902b31046959aebfd60a7c7485e",
+    "narHash": "sha256-oqNQRYbCGyN926LYFd+QwBpHpL29jkHoskA5eQGGRDc=",
+    "lastModified": 1797446545,
     "public": true
   },
   "wallbash": {
