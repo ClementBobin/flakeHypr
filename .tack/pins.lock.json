@@ -4,7 +4,7 @@
     "deploy-rs": "github:serokell/deploy-rs",
     "extra-pkgs": "github:Hydenix/extra-pkgs",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "hydenix": "github:Hydenix/shell/v2.0.0",
+    "hydenix": "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
     "import-tree": "github:denful/import-tree",
     "linux-wallpaper-engine": "github:jagrat7/linux-wallpaper-engine",
     "nix-gaming": "github:fufexan/nix-gaming",
@@ -47,12 +47,12 @@
     "lastModified": 1796169493
   },
   "hydenix": {
-    "type": "github",
-    "owner": "Hydenix",
-    "repo": "shell",
-    "rev": "ec9eed50a2b161f3c333d2e611b38d1e18c82973",
-    "narHash": "sha256-trc/5i4jZ/zhjJj24d3MmgL7hDK/4LQ/iPESYanIyMk=",
-    "lastModified": 1797376313
+    "type": "git",
+    "url": "file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
+    "ref": "HEAD",
+    "rev": "68e6b7129a254ed57878760d7c12a9599c2c77cb",
+    "narHash": "sha256-4zBOae6KeRU3StFjvjJtx5HpIBbMGgtpuEEHxWLTd9c=",
+    "lastModified": 1797447688
   },
   "import-tree": {
     "type": "github",
@@ -99,9 +99,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "settings-gtk",
-    "rev": "66cb1d2f70683fffdea00eeefd879c58b4990e51",
-    "narHash": "sha256-5c9lMA9MODUdFI7kvxAUnCTQb1NMHm9idQauyGy9LW0=",
-    "lastModified": 1797447006,
+    "rev": "898b5f69317184ccd405147aaddf3efea5e9f854",
+    "narHash": "sha256-8PQxnu6IfNIKfxV049mjzjEEhw9aM4fCjyUTR3/vIH4=",
+    "lastModified": 1797447474,
     "public": true
   },
   "wallbash": {

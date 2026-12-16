@@ -5,7 +5,7 @@
 url = "github:NixOS/nixpkgs"
 
 [inputs.hydenix]
-url = "github:Hydenix/shell/v2.0.0"
+url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.extra-pkgs]

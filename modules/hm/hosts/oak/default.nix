@@ -38,10 +38,7 @@
           };
           multimedia = {
             wallpaper-engine.enable = true;
-            player = {
-              clients = ["mpv" "jellyfin-client" "ani-cli"];
-              jellyfin.rpc = true;
-            };
+            player.clients = ["mpv" "jellyfin-client" "ani-cli"];
           };
           documentation = {
             editors = ["onlyoffice"];

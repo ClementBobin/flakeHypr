@@ -22,24 +22,16 @@
       enabledPackages = lib.filter (pkg: pkg != null)
         (map (c: clientsToPackage.${c}) cfg.clients);
 
-      # Add jellyfin-rpc if enabled
-      finalPackages = enabledPackages ++
-        (lib.optional cfg.jellyfin.rpc pkgs.jellyfin-rpc);
-
     in
     {
-      options.modules.hm.multimedia.player = {
-        clients = lib.mkOption {
-          type = lib.types.listOf (lib.types.enum (lib.attrNames clientsToPackage));
-          default = [];
-          description = "List of multimedia player clients to install";
-        };
-
-        jellyfin.rpc = lib.mkEnableOption "Enable Jellyfin RPC support";
+      options.modules.hm.multimedia.player.clients = lib.mkOption {
+        type = lib.types.listOf (lib.types.enum (lib.attrNames clientsToPackage));
+        default = [];
+        description = "List of multimedia player clients to install";
       };
 
       config = lib.mkIf (cfg.clients != []) {
-        home.packages = finalPackages;
+        home.packages = enabledPackages;
 
         # Configure mpv media player if it's in the clients list
         programs = {
