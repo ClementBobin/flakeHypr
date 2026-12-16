@@ -99,9 +99,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "settings-gtk",
-    "rev": "7b24a0e060547902b31046959aebfd60a7c7485e",
-    "narHash": "sha256-oqNQRYbCGyN926LYFd+QwBpHpL29jkHoskA5eQGGRDc=",
-    "lastModified": 1797446545,
+    "rev": "66cb1d2f70683fffdea00eeefd879c58b4990e51",
+    "narHash": "sha256-5c9lMA9MODUdFI7kvxAUnCTQb1NMHm9idQauyGy9LW0=",
+    "lastModified": 1797447006,
     "public": true
   },
   "wallbash": {

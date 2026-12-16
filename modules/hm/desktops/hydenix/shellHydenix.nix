@@ -97,7 +97,6 @@
           extensions = {
             comma.enable = true;
             browser.clients = ["zen"];
-            spotify.clients = ["spicetify"];
             discord.clients = ["vesktop"];
             git = {
               enable = cfg.enable;
