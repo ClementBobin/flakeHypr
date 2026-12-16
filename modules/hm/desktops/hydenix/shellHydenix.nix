@@ -111,6 +111,7 @@
               apps = ["marketplace" "ncsVisualizer"];
               colorScheme = "Spotify";
             };
+            settings-gtk.enable = true;
           };
           hm = {
             enable = true;
