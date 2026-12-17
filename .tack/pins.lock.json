@@ -4,11 +4,11 @@
     "deploy-rs": "github:serokell/deploy-rs",
     "extra-pkgs": "github:Hydenix/extra-pkgs",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "hydenix": "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
+    "hydenix": "github:Hydenix/shell/v2.1.0",
     "import-tree": "github:denful/import-tree",
     "linux-wallpaper-engine": "github:jagrat7/linux-wallpaper-engine",
     "nix-gaming": "github:fufexan/nix-gaming",
-    "nixpkgs": "github:NixOS/nixpkgs",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
     "settings-gtk": "github:Hydenix/settings-gtk",
     "wallbash": "github:Hydenix/wallbash"
@@ -33,9 +33,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "extra-pkgs",
-    "rev": "df44c2df111033bb668cd2a5a9c0aa719e505066",
-    "narHash": "sha256-0NhcaIFsmefbzwSZRp+T6F/P/JT8b220jRx0w691jhw=",
-    "lastModified": 1797435968,
+    "rev": "8855b85e9bc54bb65c3fa50b1f0f34f3aa76e5da",
+    "narHash": "sha256-5J/xmwvivdHrXzusJ3Ri1bN31BC/drT7xJp3R4sSATA=",
+    "lastModified": 1797500841,
     "public": true
   },
   "flake-parts": {
@@ -47,12 +47,13 @@
     "lastModified": 1796169493
   },
   "hydenix": {
-    "type": "git",
-    "url": "file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
-    "ref": "HEAD",
-    "rev": "68e6b7129a254ed57878760d7c12a9599c2c77cb",
-    "narHash": "sha256-4zBOae6KeRU3StFjvjJtx5HpIBbMGgtpuEEHxWLTd9c=",
-    "lastModified": 1797447688
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "shell",
+    "rev": "1d63538ae744433eedbdb47f89bd8d683899a284",
+    "narHash": "sha256-3l2fINI4YzfQ5WWefXcVMXfkMMTvIjtImQlRrSwHzcY=",
+    "lastModified": 1797503103,
+    "public": true
   },
   "import-tree": {
     "type": "github",
@@ -82,9 +83,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "aea103d09123d6cf09d3d2ed012f8198e95a04ff",
-    "narHash": "sha256-+RutnjyrA7vViQD9LNLIWXlvNGkPWusb8lJTRpkdGtA=",
-    "lastModified": 1797446084,
+    "rev": "1a164748c5d5451df848db85587cb879247d700a",
+    "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
+    "lastModified": 1797330049,
     "public": true
   },
   "nixpkgs-unstable": {
@@ -108,9 +109,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "wallbash",
-    "rev": "9650bd41699635f96fbd5f2bcd6ab04236895a57",
-    "narHash": "sha256-s6PJNgO3UKI1OwmG3LpVKc322UNHdwwoE+NZvJKenq4=",
-    "lastModified": 1797436419,
+    "rev": "4dcd362370e2878f14a5e58cbda4814b75170239",
+    "narHash": "sha256-6ENFv84xobhTWVb65qiio2e0ZsIauQM1lnWQxYC8Arc=",
+    "lastModified": 1797500839,
     "public": true
   }
 }

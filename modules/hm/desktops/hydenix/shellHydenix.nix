@@ -95,20 +95,24 @@
 
         hydenix = {
           extensions = {
-            comma.enable = true;
-            browser.clients = ["zen"];
-            discord.clients = ["vesktop"];
-            git = {
-              enable = cfg.enable;
-              name = "mirage";
-              email = "119869686+ClementBobin@users.noreply.github.com";
+            extra-pkgs = {
+              comma.enable = true;
+              browser.clients = ["zen"];
+              discord.clients = ["vesktop"];
+              git = {
+                enable = cfg.enable;
+                name = "mirage";
+                email = "119869686+ClementBobin@users.noreply.github.com";
+              };
             };
-            spicetify = {
-              enable = cfg.enable ;
-              theme = "text";
-              extensions = ["shuffle" "autoSkipExplicit" "autoVolume" "adblock" "coverAmbience"];
-              apps = ["marketplace" "ncsVisualizer"];
-              colorScheme = "Spotify";
+            wallbash = {
+              spicetify = {
+                enable = cfg.enable ;
+                theme = "text";
+                extensions = ["shuffle" "autoSkipExplicit" "autoVolume" "adblock" "coverAmbience"];
+                apps = ["marketplace" "ncsVisualizer"];
+                colorScheme = "Spotify";
+              };
             };
             settings-gtk.enable = true;
           };

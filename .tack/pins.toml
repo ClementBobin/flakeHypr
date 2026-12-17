@@ -2,10 +2,11 @@
 # To upgrade one, edit its url and run `tack update <name>`.
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs"
+url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.hydenix]
-url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell"
+#url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell"
+url = "github:Hydenix/shell/v2.1.0"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.extra-pkgs]
