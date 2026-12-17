@@ -4,7 +4,7 @@
     "deploy-rs": "github:serokell/deploy-rs",
     "extra-pkgs": "github:Hydenix/extra-pkgs",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "hydenix": "github:Hydenix/shell/v2.1.0",
+    "hydenix": "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
     "import-tree": "github:denful/import-tree",
     "linux-wallpaper-engine": "github:jagrat7/linux-wallpaper-engine",
     "nix-gaming": "github:fufexan/nix-gaming",
@@ -17,9 +17,10 @@
     "type": "github",
     "owner": "caelestia-dots",
     "repo": "shell",
-    "rev": "e2548b68985bd4f5103e58b34c1eb519b9192842",
-    "narHash": "sha256-6A/laxVsk2qC5Ltsn/e/2Tj7h9u8RQ5Bktsw0JSoqWQ=",
-    "lastModified": 1797328120
+    "rev": "39fab9b5c7d8d8e3544af9396e4936eaea29ce45",
+    "narHash": "sha256-LA/Te/3L7VrzCzBLUHhLc7hZm7Oxv4f1ygG26WO4aq0=",
+    "lastModified": 1797518792,
+    "public": true
   },
   "deploy-rs": {
     "type": "github",
@@ -33,9 +34,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "extra-pkgs",
-    "rev": "8855b85e9bc54bb65c3fa50b1f0f34f3aa76e5da",
-    "narHash": "sha256-5J/xmwvivdHrXzusJ3Ri1bN31BC/drT7xJp3R4sSATA=",
-    "lastModified": 1797500841,
+    "rev": "64584193a73637f00a233c24a4cffefdf5e747d2",
+    "narHash": "sha256-CwU0mhq+OL+4FgEB6ktGVEzcqnRxKZvJTuKR2LJoY2s=",
+    "lastModified": 1797545503,
     "public": true
   },
   "flake-parts": {
@@ -47,13 +48,12 @@
     "lastModified": 1796169493
   },
   "hydenix": {
-    "type": "github",
-    "owner": "Hydenix",
-    "repo": "shell",
-    "rev": "1d63538ae744433eedbdb47f89bd8d683899a284",
-    "narHash": "sha256-3l2fINI4YzfQ5WWefXcVMXfkMMTvIjtImQlRrSwHzcY=",
-    "lastModified": 1797503103,
-    "public": true
+    "type": "git",
+    "url": "file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
+    "ref": "HEAD",
+    "rev": "43dd8d8a3e0df391d2cfc90ff554a9b77596ff8f",
+    "narHash": "sha256-czorGSsGRNnL8R0w+rBN1B64dZmrVEsHes7Ei6XgNdU=",
+    "lastModified": 1797545972
   },
   "import-tree": {
     "type": "github",
@@ -83,35 +83,36 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "1a164748c5d5451df848db85587cb879247d700a",
-    "narHash": "sha256-SLcNXthx/POOy9VnQ0bF5uYRz3e6WL+MZzaslFSGesA=",
-    "lastModified": 1797330049,
+    "rev": "c11a2397baf84ceae79f44c86f57452c4320fde8",
+    "narHash": "sha256-sgUkOj9IvZd3pjXHWrzJ1Q83XkBg/cvjHifiuKSyLLo=",
+    "lastModified": 1797424062,
     "public": true
   },
   "nixpkgs-unstable": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
-    "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
-    "lastModified": 1797333387
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
+    "public": true
   },
   "settings-gtk": {
     "type": "github",
     "owner": "Hydenix",
     "repo": "settings-gtk",
-    "rev": "898b5f69317184ccd405147aaddf3efea5e9f854",
-    "narHash": "sha256-8PQxnu6IfNIKfxV049mjzjEEhw9aM4fCjyUTR3/vIH4=",
-    "lastModified": 1797447474,
+    "rev": "beb7f9e1effbc631bf2c54b5b688129b753e2bb8",
+    "narHash": "sha256-vIOAEQLRCRsfCzCT58BjDkExO4ocf0p+g94h37po9uc=",
+    "lastModified": 1797545502,
     "public": true
   },
   "wallbash": {
     "type": "github",
     "owner": "Hydenix",
     "repo": "wallbash",
-    "rev": "4dcd362370e2878f14a5e58cbda4814b75170239",
-    "narHash": "sha256-6ENFv84xobhTWVb65qiio2e0ZsIauQM1lnWQxYC8Arc=",
-    "lastModified": 1797500839,
+    "rev": "6767889fc49717ef06f999f85c0cef1ae5087c05",
+    "narHash": "sha256-ufbJ+wZRwoZLhH4QKVsG7tZ1Ld6/VSCMTEc/HCkrZcQ=",
+    "lastModified": 1797545507,
     "public": true
   }
 }

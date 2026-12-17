@@ -3,7 +3,7 @@
 let
   scalar-deb = pkgs.fetchurl {
     url = "https://download.scalar.com/linux/deb/x64";
-    sha256 = "sha256-95B+6NK5emhpZWObqKmKApn1BCVZd0l48vXpTvcEZS4=";
+    sha256 = "sha256-Fy+AtL/G8hFwDncm6xe9ypxhwuDMSyLVQ6K/8ayuQek=";
   };
 
   scalar-app = pkgs.stdenv.mkDerivation {

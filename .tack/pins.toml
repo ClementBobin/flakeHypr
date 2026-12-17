@@ -5,8 +5,8 @@
 url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.hydenix]
-#url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell"
-url = "github:Hydenix/shell/v2.1.0"
+url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell"
+#url = "github:Hydenix/shell/v2.1.0"
 follows = { nixpkgs = "nixpkgs" }
 
 [inputs.extra-pkgs]
@@ -40,6 +40,3 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
-
-[all_follow]
-nixpkgs = "nixpkgs"
