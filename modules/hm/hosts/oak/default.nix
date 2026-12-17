@@ -37,7 +37,7 @@
             enabledGames = ["minecraft"];
           };
           multimedia = {
-            wallpaper-engine.enable = true;
+            wallpaper-engine.enable = false;
             player.clients = ["mpv" "jellyfin-client" "ani-cli"];
           };
           documentation = {
