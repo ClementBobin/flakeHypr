@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/ClementBobin/flakeHypr/compare/v1.6.0...v1.7.0) (2026-12-18)
+
+### Features
+
+* replace sops with SecretSpec, add direnv, fix Home Manager release ([20debc4](https://github.com/ClementBobin/flakeHypr/commit/20debc4185a13216748f41c831f109ae74c439ee))
+* update flake inputs and remove flake.lock ([ac202e2](https://github.com/ClementBobin/flakeHypr/commit/ac202e2d22afef3c71dd2cf5da18ba1d7c10cc83))
+
 # [1.6.0](https://github.com/ClementBobin/flakeHypr/compare/v1.5.0...v1.6.0) (2026-09-25)
 
 
