@@ -51,9 +51,9 @@
     "type": "git",
     "url": "file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
     "ref": "HEAD",
-    "rev": "43dd8d8a3e0df391d2cfc90ff554a9b77596ff8f",
-    "narHash": "sha256-czorGSsGRNnL8R0w+rBN1B64dZmrVEsHes7Ei6XgNdU=",
-    "lastModified": 1797545972
+    "rev": "211600f088aff82ba0c3fcaec24df5ee30aa4478",
+    "narHash": "sha256-9YFi1vVtUjFjFyWJZ75wp8aKdiBebG0bXXfBtQxxQAI=",
+    "lastModified": 1797546090
   },
   "import-tree": {
     "type": "github",
@@ -83,9 +83,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c11a2397baf84ceae79f44c86f57452c4320fde8",
-    "narHash": "sha256-sgUkOj9IvZd3pjXHWrzJ1Q83XkBg/cvjHifiuKSyLLo=",
-    "lastModified": 1797424062,
+    "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
+    "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
+    "lastModified": 1797538450,
     "public": true
   },
   "nixpkgs-unstable": {
@@ -101,9 +101,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "settings-gtk",
-    "rev": "beb7f9e1effbc631bf2c54b5b688129b753e2bb8",
-    "narHash": "sha256-vIOAEQLRCRsfCzCT58BjDkExO4ocf0p+g94h37po9uc=",
-    "lastModified": 1797545502,
+    "rev": "09eeae037f8c8fdeb9e7d6300512c0760ec72bfd",
+    "narHash": "sha256-+Ob/GK7x5FOBYqglHy4FZS2Hi5DE0PluPYl+7QTR5Mo=",
+    "lastModified": 1797621356,
     "public": true
   },
   "wallbash": {
