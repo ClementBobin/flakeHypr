@@ -1,0 +1,42 @@
+# Each github pin names an exact revision, so `tack update` leaves it in place.
+# To upgrade one, edit its url and run `tack update <name>`.
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-26.11"
+
+[inputs.hydenix]
+url = "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell"
+#url = "github:Hydenix/shell/v2.1.0"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.extra-pkgs]
+url = "github:Hydenix/extra-pkgs"
+
+[inputs.settings-gtk]
+url = "github:Hydenix/settings-gtk"
+
+[inputs.wallbash]
+url = "github:Hydenix/wallbash"
+
+[inputs.nixpkgs-unstable]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.nix-gaming]
+url = "github:fufexan/nix-gaming"
+
+[inputs.caelestia-shell]
+url = "github:caelestia-dots/shell"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.linux-wallpaper-engine]
+url = "github:jagrat7/linux-wallpaper-engine"
+
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.import-tree]
+url = "github:denful/import-tree"

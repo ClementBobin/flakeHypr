@@ -52,21 +52,66 @@ Hyprland is known for its dynamic tiling and eye-catching visual effects, while 
 
 ## 📁 Contents / Structure
 
-Here’s a breakdown of what the repository contains:
+```
+├── flake.nix               # flake-parts imports; inputs are in .tack/
+├── hosts/<host>/           # Machine settings: boot, hardware, stateVersion
+├── modules/
+│   │                       # Every .nix file here is loaded by import-tree (except _*/)
+│   ├── meta.nix            # Host inventory (user, Home Manager source, deploy address)
+│   ├── parts.nix           # Builds nixosConfigurations and packages from the inventory
+│   ├── devshell.nix        # nix develop
+│   ├── formatter.nix       # nix fmt
+│   ├── deploy.nix          # deploy-rs nodes
+│   ├── system/common/      # Shared NixOS modules, grouped by feature
+│   ├── system/hosts/<host>/# Which system features a host enables
+│   ├── hm/common/          # Shared Home Manager modules
+│   ├── hm/desktops/        # hydenix and caelestia desktop layers
+│   ├── hm/hosts/<host>/    # Which user features a host enables
+│   └── _wrapper/           # Custom packages and the ops-deploy script
+├── secretspec.toml         # Which secrets exist; values live in Bitwarden
+└── .envrc                  # direnv loads the dev shell
+```
 
+### Adding a host
+
+1. Add it to `modules/meta.nix`.
+2. Create `hosts/<host>/`, `modules/system/hosts/<host>/` and `modules/hm/hosts/<host>/`.
+3. If it uses the hydenix desktop, add its name to `validHostnames` in `shellHydenix.nix`.
+
+### Commands
+
+```bash
+direnv allow                   # or: nix develop (deploy-rs, secretspec, bw, tack, nh, ops-deploy)
+ops-deploy build <host>        # build without switching
+ops-deploy push <host>         # needs deploy.hostname in meta.nix
 ```
-├── .github/                # GitHub-specific configs (CI, templates, etc.)
-├── hosts/                  # Host-specific configurations
-├── modules/                # Reusable modules (services, UI, etc.)
-├── flake.nix               # Main entry point / flake configuration
-├── flake.lock              # Locked versions of all dependencies
-├── info.txt                # Auxiliary information (purpose/details)
-├── CHANGELOG.md            # Release notes & version history
-├── TODO.md                 # Planned changes / to-dos
-├── .gitignore              # Files/folders ignored by git
-├── releaserc.json          # Release tooling configuration
-└── LICENSE                 # Project license
+
+### Secrets
+
+[SecretSpec](https://secretspec.dev/) declares secrets in `secretspec.toml` and reads
+them from Bitwarden. Nothing secret is stored in this repository.
+
+```bash
+bw login                                  # once
+export BW_SESSION="$(bw unlock --raw)"    # each terminal
+secretspec set GITHUB_TOKEN               # store a value
+secretspec run -- <command>               # run with secrets in the environment
 ```
+
+Secrets are resolved when you run a command. NixOS does not decrypt them at boot.
+
+### Inputs
+
+Inputs are pinned with [tack](https://github.com/manic-systems/tack) in `.tack/pins.toml`.
+
+```bash
+tack look                # what has moved upstream
+tack update <name>       # update one pin (edit its url first)
+tack undo                # revert the last change
+```
+
+`hydenix` points at a local checkout. On a machine without it, change its `url` in
+`.tack/pins.toml` to `github:Hydenix/shell/v1.19.0` and run `tack update hydenix`.
 
 ---
 
