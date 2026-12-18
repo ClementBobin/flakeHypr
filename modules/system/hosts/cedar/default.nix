@@ -1,37 +1,23 @@
-{ vars, ... }:
 {
-  imports = [
-    ../../common
-    ../../../wrapper/safing/module.nix
-  ];
+  flake.modules.nixos.cedar =
+    {
+      imports = [
+      ];
 
-  modules.system = {
-    nix = {
-      nix-garbage = {
-        enable = true;
-        autoOptimiseStore = true;
+      hydenix = {
+        audio.enable = false;
+        sddm.enable = false;
+        boot.enable = false;
+        hardware.enable = false;
+        system.enable = false;
       };
-    };
-    networks.vpn = ["tailscale"];
-    dev.languages.php.enable = true;
-    server = {
-      storage = {
-        syncthing = {
+
+      modules.system = {
+        nix.nix-garbage = {
           enable = true;
-          dirSync = "/home/${vars.user}";
-          subDir = "Documents";
+          autoOptimiseStore = true;
         };
-      };
-      dev.vs-code.enable = true;
-      communication = {
-        ntfy-sh.enable = true;
-        #matrix-synapse.enable = true;
-        agents = ["qemu"];
+        networks.vpn = [ "tailscale" ];
       };
     };
-  };
-
-  # services.portmaster = {
-  #   enable = true;
-  # };
 }
