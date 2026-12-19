@@ -26,6 +26,7 @@
         inputs.extra-pkgs.homeModules.default
         inputs.settings-gtk.homeModules.default
         inputs.wallbash.homeModules.default
+        inputs.hyde-button.homeModules.default
       ];
 
       options.desktops.hydenix = {
@@ -115,6 +116,7 @@
               };
             };
             settings-gtk.enable = true;
+            hyde-button.enable = true;
           };
           hm = {
             enable = true;

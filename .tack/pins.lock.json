@@ -4,6 +4,7 @@
     "deploy-rs": "github:serokell/deploy-rs",
     "extra-pkgs": "github:Hydenix/extra-pkgs",
     "flake-parts": "github:hercules-ci/flake-parts",
+    "hyde-button": "github:Hydenix/hyde-button",
     "hydenix": "git+file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
     "import-tree": "github:denful/import-tree",
     "linux-wallpaper-engine": "github:jagrat7/linux-wallpaper-engine",
@@ -34,9 +35,9 @@
     "type": "github",
     "owner": "Hydenix",
     "repo": "extra-pkgs",
-    "rev": "64584193a73637f00a233c24a4cffefdf5e747d2",
-    "narHash": "sha256-CwU0mhq+OL+4FgEB6ktGVEzcqnRxKZvJTuKR2LJoY2s=",
-    "lastModified": 1797545503,
+    "rev": "6e2aaa72699a9a6fde903a16c7a20e3d1ba748ad",
+    "narHash": "sha256-brsi7YlRmO//VkFx4ZEyjkZu8lQWFFNzG479/k7gFGY=",
+    "lastModified": 1797704165,
     "public": true
   },
   "flake-parts": {
@@ -47,13 +48,22 @@
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493
   },
+  "hyde-button": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "hyde-button",
+    "rev": "1664f548dbe897c63e3704ef048f47f89b087ea2",
+    "narHash": "sha256-0wh8+FJI8lXnB2P5GsdhksbL0JU5wlVOIb3lh1Ai5iM=",
+    "lastModified": 1797705130,
+    "public": true
+  },
   "hydenix": {
     "type": "git",
     "url": "file:///home/mirage/Documents/dev/multi-stack-project/nixos/hydenix/shell",
     "ref": "HEAD",
-    "rev": "211600f088aff82ba0c3fcaec24df5ee30aa4478",
-    "narHash": "sha256-9YFi1vVtUjFjFyWJZ75wp8aKdiBebG0bXXfBtQxxQAI=",
-    "lastModified": 1797546090
+    "rev": "abd345da54be55023050f7690326eee91908d767",
+    "narHash": "sha256-l9Zn92NeM2LtOQHvi9hSlTGXG6H3cbUziGEKDWtoh40=",
+    "lastModified": 1797692491
   },
   "import-tree": {
     "type": "github",
@@ -83,9 +93,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
-    "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
-    "lastModified": 1797538450,
+    "rev": "458eea23fac6699754aa45b16e705cbb3ce75ef3",
+    "narHash": "sha256-YUuczPj9zHlTbte2pekR56cN5hZ5B9ykGG3jCao9bEo=",
+    "lastModified": 1797630458,
     "public": true
   },
   "nixpkgs-unstable": {

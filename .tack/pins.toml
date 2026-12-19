@@ -18,6 +18,9 @@ url = "github:Hydenix/settings-gtk"
 [inputs.wallbash]
 url = "github:Hydenix/wallbash"
 
+[inputs.hyde-button]
+url = "github:Hydenix/hyde-button"
+
 [inputs.nixpkgs-unstable]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 
